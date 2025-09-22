@@ -261,7 +261,7 @@ const Canvas: React.FC<CanvasProps> = ({
       src: Circle,
       position: { top: "35%", left: "3%" },
       type: "Circle",
-      name: "Lord Rama’ & Laskhmana meet Lord Hanuman",
+      name: "Lord Rama' & Laskhmana meet Lord Hanuman",
       description:
         "A two to three line explanation or description about the item that has been put on display.",
       displayImage: Image3,
@@ -281,7 +281,7 @@ const Canvas: React.FC<CanvasProps> = ({
       src: Circle,
       position: { top: "20%", left: "52%" },
       type: "Circle",
-      name: "Sugriva’s Coronation, All hail King Sugriva! ",
+      name: "Sugriva's Coronation, All hail King Sugriva! ",
       description:
         "A two to three line explanation or description about the item that has been put on display.",
       displayImage: Image5,
@@ -351,7 +351,7 @@ const Canvas: React.FC<CanvasProps> = ({
       src: Circle,
       position: { top: "90%", left: "78%" },
       type: "Circle",
-      name: "Lord Hanuman reaches Raavana’s Lanka",
+      name: "Lord Hanuman reaches Raavana's Lanka",
       description:
         "A two to three line explanation or description about the item that has been put on display.",
       displayImage: Image12,
@@ -382,9 +382,8 @@ const Canvas: React.FC<CanvasProps> = ({
   const handleMouseDown = (
     e: React.MouseEvent,
     iconId: string,
-    isCircle = false
+    _isCircle = false
   ) => {
-    // Only allow dragging in edit mode
     if (!isEditMode) return;
 
     e.preventDefault();
@@ -431,7 +430,7 @@ const Canvas: React.FC<CanvasProps> = ({
     setIsDragging(false);
   };
 
-  const handleIconClick = (e: React.MouseEvent) => {
+  const handleIconClick = (_e: React.MouseEvent) => {
     // Only trigger device click if not in edit mode and not dragging
     if (!isEditMode && !isDragging) {
       onDeviceClick();
