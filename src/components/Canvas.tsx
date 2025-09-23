@@ -9,6 +9,7 @@ import fireExitIcon from "../assets/Floor/fire-exit.svg";
 import smokeMachineIcon from "../assets/Floor/smoke machine.svg";
 import reclinerIcon from "../assets/Floor/recliner.svg";
 import doorStatusIcon from "../assets/Floor/door status.svg";
+import doorStatusIcon2 from "../assets/Floor/door status2.svg";
 import wcIcon from "../assets/Floor/WC.svg";
 import domeCamIcon from "../assets/Floor/dome cam.svg";
 import ExitIcon from "../assets/Floor/exit.svg";
@@ -110,136 +111,163 @@ const Canvas: React.FC<CanvasProps> = ({
   iconsVisible,
   isEditMode,
 }) => {
-  // Regular device icons (excluding circles)
   const [icons, setIcons] = useState<IconData[]>([
+    // Surveillance Cameras - top center area
     {
       id: "1",
       src: survCamIcon,
-      position: { top: "3%", left: "52%" },
+      position: { top: "8%", left: "44%" },
       type: "Surv. Camera",
     },
     {
       id: "2",
       src: survCamIcon,
-      position: { top: "3%", left: "43%" },
+      position: { top: "8%", left: "52%" },
       type: "Surv. Camera",
     },
+
+    // Speakers - distributed around the room
     {
       id: "3",
       src: speakerIcon,
-      position: { top: "90%", left: "10%" },
+      position: { top: "87%", left: "13%" },
       type: "Speaker",
     },
     {
       id: "3a",
       src: speakerIcon,
-      position: { top: "10%", left: "91%" },
+      position: { top: "8%", left: "83%" },
       type: "Speaker",
     },
     {
       id: "3b",
       src: speakerIcon,
-      position: { top: "50%", left: "91%" },
+      position: { top: "51%", left: "88%" },
       type: "Speaker",
     },
+
+    // Recliners - seating area
     {
       id: "4",
       src: reclinerIcon,
-      position: { top: "72%", left: "20%" },
+      position: { top: "76%", left: "23%" },
       type: "Recliner",
     },
     {
+      id: "16",
+      src: reclinerIcon,
+      position: { top: "76%", left: "32%" },
+      type: "Recliner",
+    },
+
+    // Smoke Machines
+    {
       id: "5",
       src: smokeMachineIcon,
-      position: { top: "40%", left: "91%" },
+      position: { top: "42%", left: "88%" },
       type: "Smoke Machine",
     },
     {
       id: "5a",
       src: smokeMachineIcon,
-      position: { top: "40%", left: "67%" },
+      position: { top: "42%", left: "66%" },
       type: "Smoke Machine",
     },
+
+    // Projector
     {
       id: "6",
       src: projIcon,
-      position: { top: "65%", left: "24%" },
+      position: { top: "70%", left: "28%" },
       type: "Projector",
     },
+
+    // Medical Kit - central area
     {
       id: "7",
       src: medCabinetIcon,
-      position: { top: "35%", left: "46%" },
+      position: { top: "37%", left: "47%" },
       type: "Med Kit",
     },
+
+    // Fire Exit - top right
     {
       id: "8",
       src: fireExitIcon,
-      position: { top: "3%", left: "80%" },
+      position: { top: "0%", left: "75%" },
       type: "Exit",
     },
+
+    // Security Door - top area
     {
       id: "10",
       src: doorStatusIcon,
-      position: { top: "3%", left: "73%" },
+      position: { top: "0%", left: "68%" },
       type: "Security Door",
     },
+
+    // Restroom
     {
       id: "11",
       src: wcIcon,
-      position: { top: "73%", left: "60%" },
+      position: { top: "72%", left: "60%" },
       type: "Restroom",
     },
+
+    // 360 Cameras - corners
     {
       id: "12",
       src: domeCamIcon,
-      position: { top: "3%", left: "3%" },
+      position: { top: "8%", left: "8%" },
       type: "360 Camera",
     },
     {
       id: "13",
       src: domeCamIcon,
-      position: { top: "3%", left: "91%" },
+      position: { top: "8%", left: "88%" },
       type: "360 Camera",
     },
     {
       id: "14",
       src: domeCamIcon,
-      position: { top: "90%", left: "3%" },
+      position: { top: "87%", left: "8%" },
       type: "360 Camera",
     },
     {
       id: "15",
       src: domeCamIcon,
-      position: { top: "90%", left: "91%" },
+      position: { top: "87%", left: "88%" },
       type: "360 Camera",
     },
-    {
-      id: "16",
-      src: reclinerIcon,
-      position: { top: "72%", left: "28%" },
-      type: "Recliner",
-    },
+
     {
       id: "17",
       src: ExitIcon,
-      position: { top: "48%", left: "3%" },
+      position: { top: "45%", left: "0%" },
       type: "Exit",
     },
+
     {
       id: "18",
       src: Extinguisher,
-      position: { top: "68%", left: "50%" },
+      position: { top: "67%", left: "51%" },
       type: "Extinguisher",
+    },
+
+    {
+      id: "19",
+      src: doorStatusIcon2,
+      position: { top: "52%", left: "0%" },
+      type: "Door Status",
     },
   ]);
 
-  // Separate circle icons with their own data (12 circles as per actual design)
+  // Corrected Circle Positions for Expanded Canvas
   const [circles, setCircles] = useState<CircleData[]>([
     {
       id: "circle-1",
       src: Circle,
-      position: { top: "3%", left: "21%" },
+      position: { top: "8%", left: "26%" },
       type: "Circle",
       name: "Lord Rama's Hand-made Engraved Composite Bow",
       description:
@@ -249,7 +277,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-2",
       src: Circle,
-      position: { top: "18%", left: "3%" },
+      position: { top: "19%", left: "8%" },
       type: "Circle",
       name: "Bronze Statue of Lord Rama aiming at Vaali",
       description:
@@ -259,7 +287,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-3",
       src: Circle,
-      position: { top: "35%", left: "3%" },
+      position: { top: "38%", left: "8%" },
       type: "Circle",
       name: "Lord Rama' & Laskhmana meet Lord Hanuman",
       description:
@@ -269,7 +297,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-4",
       src: Circle,
-      position: { top: "20%", left: "43%" },
+      position: { top: "19%", left: "44%" },
       type: "Circle",
       name: "An alliance is formed between the new friends",
       description:
@@ -279,7 +307,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-5",
       src: Circle,
-      position: { top: "20%", left: "52%" },
+      position: { top: "19%", left: "52%" },
       type: "Circle",
       name: "Sugriva's Coronation, All hail King Sugriva! ",
       description:
@@ -289,7 +317,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-6",
       src: Circle,
-      position: { top: "90%", left: "25%" },
+      position: { top: "87%", left: "26%" },
       type: "Circle",
       name: "The battle between Vaali and Sugriva, Lord Rama",
       description:
@@ -299,7 +327,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-7",
       src: Circle,
-      position: { top: "26%", left: "91%" },
+      position: { top: "22%", left: "88%" },
       type: "Circle",
       name: "Royal Scepter and Ceremonial Armor",
       description:
@@ -309,7 +337,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-8",
       src: Circle,
-      position: { top: "40%", left: "78%" },
+      position: { top: "42%", left: "77%" },
       type: "Circle",
       name: "The Valmiki Ramayana reading by Mr. Bharathan",
       description:
@@ -319,7 +347,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-9",
       src: Circle,
-      position: { top: "50%", left: "80%" },
+      position: { top: "51%", left: "77%" },
       type: "Circle",
       name: "Panchaloga Statue of Lord Hanuman",
       description:
@@ -329,7 +357,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-10",
       src: Circle,
-      position: { top: "68%", left: "3%" },
+      position: { top: "64%", left: "8%" },
       type: "Circle",
       name: "Jambhavaan makes Hanuman realise his strength",
       description:
@@ -339,7 +367,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-11",
       src: Circle,
-      position: { top: "70%", left: "91%" },
+      position: { top: "68%", left: "88%" },
       type: "Circle",
       name: "Audio Journey: Lord Hanuman vs Surasa",
       description:
@@ -349,7 +377,7 @@ const Canvas: React.FC<CanvasProps> = ({
     {
       id: "circle-12",
       src: Circle,
-      position: { top: "90%", left: "78%" },
+      position: { top: "87%", left: "77%" },
       type: "Circle",
       name: "Lord Hanuman reaches Raavana's Lanka",
       description:
@@ -475,7 +503,7 @@ const Canvas: React.FC<CanvasProps> = ({
         <img
           src={FloorPlanImage}
           alt="Floor Plan"
-          className="w-[456px] h-[450px] rounded-lg block"
+          className="w-[586px] h-[540px] rounded-lg block"
           draggable={false}
         />
 

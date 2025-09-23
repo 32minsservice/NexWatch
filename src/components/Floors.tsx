@@ -79,7 +79,7 @@ const Main: React.FC<MainProps> = ({ toggleSidebar }) => {
             <div className="flex items-center">
               <img
                 src={RightArrow}
-                alt="Legend"
+                alt="Back Arrow"
                 className="w-4 h-4 opacity-70 mr-4 cursor-pointer"
               />
               <div className="bg-white px-3 py-2 rounded-lg text-base font-semibold mr-4">
@@ -101,7 +101,7 @@ const Main: React.FC<MainProps> = ({ toggleSidebar }) => {
                 onClick={toggleEditMode}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg border-2 transition-all duration-200 font-medium text-sm ${
                   isEditMode
-                    ? "bg-orange-500 border-orange-500 text-green-500 hover:bg-orange-600 hover:border-orange-600"
+                    ? "bg-orange-500 border-orange-500 text-white hover:bg-orange-600 hover:border-orange-600"
                     : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300"
                 }`}
                 title={isEditMode ? "Exit Edit Mode" : "Enter Edit Mode"}
@@ -207,19 +207,23 @@ const Main: React.FC<MainProps> = ({ toggleSidebar }) => {
                     ? "bg-gray-100 hover:bg-gray-200"
                     : "bg-gray-300 hover:bg-gray-200"
                 }`}
+                title={iconsVisible ? "Hide Icons" : "Show Icons"}
               >
                 <img
                   src={eye}
                   alt="Toggle Icons"
-                  className="w-4 h-4 opacity-70"
+                  className={`w-4 h-4 transition-opacity ${
+                    iconsVisible ? "opacity-70" : "opacity-40"
+                  }`}
                 />
               </button>
 
               {/* Zoom Out Button */}
               <button
                 onClick={handleZoomOut}
-                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors disabled:opacity-50"
                 title="Zoom Out"
+                disabled={zoomLevel <= 0.5}
               >
                 <img
                   src={zoomout}
@@ -228,11 +232,17 @@ const Main: React.FC<MainProps> = ({ toggleSidebar }) => {
                 />
               </button>
 
+              {/* Zoom Level Display */}
+              <div className="text-sm text-gray-600 font-medium px-2">
+                {Math.round(zoomLevel * 100)}%
+              </div>
+
               {/* Zoom In Button */}
               <button
                 onClick={handleZoomIn}
-                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+                className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors disabled:opacity-50"
                 title="Zoom In"
+                disabled={zoomLevel >= 3}
               >
                 <img
                   src={zoomin}
