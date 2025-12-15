@@ -1,33 +1,14 @@
 // src/components/Canvas.tsx
 import React, { useState, useRef } from "react";
-import FloorPlanImage from "../assets/Floor Plan.png";
-import survCamIcon from "../assets/Floor/surv cam.svg";
-import speakerIcon from "../assets/Floor/speaker.svg";
-import projIcon from "../assets/Floor/proj.svg";
-import medCabinetIcon from "../assets/Floor/med cabinet.svg";
-import fireExitIcon from "../assets/Floor/fire-exit.svg";
-import smokeMachineIcon from "../assets/Floor/smoke machine.svg";
+import FloorPlanImage from "../assets/Floor Plan1.png";
 import reclinerIcon from "../assets/Floor/recliner.svg";
-import doorStatusIcon from "../assets/Floor/door status.svg";
-import doorStatusIcon2 from "../assets/Floor/door status2.svg";
-import wcIcon from "../assets/Floor/WC.svg";
-import domeCamIcon from "../assets/Floor/dome cam.svg";
+import projIcon from "../assets/Floor/proj.svg";
 import ExitIcon from "../assets/Floor/exit.svg";
-import Extinguisher from "../assets/Floor/extinguisher.svg";
+import EntryIcon from "../assets/Floor/entry.svg";
+import ServiceDoor from "../assets/Floor/service door.svg";
 import Circle from "../assets/Floor/circle.svg";
-// Import your display images here
-import Image1 from "../assets/Floor/1.png"; // Add your actual image paths
-import Image2 from "../assets/Floor/2.png";
-import Image3 from "../assets/Floor/3.png";
 import Image4 from "../assets/Floor/4.png";
-import Image5 from "../assets/Floor/5.png";
-import Image6 from "../assets/Floor/6.png";
-import Image7 from "../assets/Floor/7.png";
-import Image8 from "../assets/Floor/8.png";
-import Image9 from "../assets/Floor/9.png";
-import Image10 from "../assets/Floor/10.png";
-import Image11 from "../assets/Floor/11.png";
-import Image12 from "../assets/Floor/12.png";
+import ScreenImage from "../assets/Floor/screen.png";
 
 interface CanvasProps {
   selectedDevice: string;
@@ -47,12 +28,13 @@ interface IconData {
   src: string;
   position: IconPosition;
   type: string;
+  rotation?: number;
 }
 
 interface CircleData extends IconData {
   name: string;
   description: string;
-  displayImage: string; // Add this for the popup image
+  displayImage: string;
 }
 
 // Popup component for circles
@@ -63,7 +45,7 @@ const CirclePopup: React.FC<{
 }> = ({ circle, onClose, position }) => {
   return (
     <div
-      className="absolute  bg-white rounded-lg  border border-gray-300 p-3 min-w-[380px] max-w-[420px]"
+      className="absolute bg-white rounded-lg border border-gray-300 p-3 min-w-[380px] max-w-[420px]"
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`,
@@ -89,7 +71,7 @@ const CirclePopup: React.FC<{
           <h3 className="font-semibold text-base text-gray-800 leading-tight">
             {circle.name}
           </h3>
-          <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+          <p className="text-xs text-gray-600 mt-1 leading-relaxed whitespace-pre-line">
             {circle.description}
           </p>
         </div>
@@ -112,277 +94,239 @@ const Canvas: React.FC<CanvasProps> = ({
   isEditMode,
 }) => {
   const [icons, setIcons] = useState<IconData[]>([
-    // Surveillance Cameras - top center area
+    // Bottom row - left group (3 recliners)
     {
       id: "1",
-      src: survCamIcon,
-      position: { top: "8%", left: "44%" },
-      type: "Surv. Camera",
+      src: reclinerIcon,
+      position: { top: "64%", left: "15%" },
+      type: "Recliner",
     },
     {
       id: "2",
-      src: survCamIcon,
-      position: { top: "8%", left: "52%" },
-      type: "Surv. Camera",
+      src: reclinerIcon,
+      position: { top: "64%", left: "18%" },
+      type: "Recliner",
     },
-
-    // Speakers - distributed around the room
     {
       id: "3",
-      src: speakerIcon,
-      position: { top: "87%", left: "13%" },
-      type: "Speaker",
-    },
-    {
-      id: "3a",
-      src: speakerIcon,
-      position: { top: "8%", left: "83%" },
-      type: "Speaker",
-    },
-    {
-      id: "3b",
-      src: speakerIcon,
-      position: { top: "51%", left: "88%" },
-      type: "Speaker",
+      src: reclinerIcon,
+      position: { top: "64%", left: "21%" },
+      type: "Recliner",
     },
 
-    // Recliners - seating area
+    // Bottom row - center-left group (3 recliners)
     {
       id: "4",
       src: reclinerIcon,
-      position: { top: "76%", left: "23%" },
+      position: { top: "64%", left: "30%" },
       type: "Recliner",
     },
-    {
-      id: "16",
-      src: reclinerIcon,
-      position: { top: "76%", left: "32%" },
-      type: "Recliner",
-    },
-
-    // Smoke Machines
     {
       id: "5",
-      src: smokeMachineIcon,
-      position: { top: "42%", left: "88%" },
-      type: "Smoke Machine",
+      src: reclinerIcon,
+      position: { top: "64%", left: "33%" },
+      type: "Recliner",
     },
-    {
-      id: "5a",
-      src: smokeMachineIcon,
-      position: { top: "42%", left: "66%" },
-      type: "Smoke Machine",
-    },
-
-    // Projector
     {
       id: "6",
-      src: projIcon,
-      position: { top: "70%", left: "28%" },
-      type: "Projector",
+      src: reclinerIcon,
+      position: { top: "64%", left: "36%" },
+      type: "Recliner",
     },
 
-    // Medical Kit - central area
+    // Bottom row - center-right group (3 recliners)
     {
       id: "7",
-      src: medCabinetIcon,
-      position: { top: "37%", left: "47%" },
-      type: "Med Kit",
+      src: reclinerIcon,
+      position: { top: "64%", left: "45%" },
+      type: "Recliner",
     },
-
-    // Fire Exit - top right
     {
       id: "8",
-      src: fireExitIcon,
-      position: { top: "0%", left: "75%" },
-      type: "Exit",
+      src: reclinerIcon,
+      position: { top: "64%", left: "48%" },
+      type: "Recliner",
+    },
+    {
+      id: "9",
+      src: reclinerIcon,
+      position: { top: "64%", left: "51%" },
+      type: "Recliner",
     },
 
-    // Security Door - top area
+    // Bottom row - far right group (3 recliners)
     {
       id: "10",
-      src: doorStatusIcon,
-      position: { top: "0%", left: "68%" },
-      type: "Security Door",
+      src: reclinerIcon,
+      position: { top: "64%", left: "60%" },
+      type: "Recliner",
     },
-
-    // Restroom
     {
       id: "11",
-      src: wcIcon,
-      position: { top: "72%", left: "60%" },
-      type: "Restroom",
+      src: reclinerIcon,
+      position: { top: "64%", left: "63%" },
+      type: "Recliner",
     },
-
-    // 360 Cameras - corners
     {
       id: "12",
-      src: domeCamIcon,
-      position: { top: "8%", left: "8%" },
-      type: "360 Camera",
+      src: reclinerIcon,
+      position: { top: "64%", left: "66%" },
+      type: "Recliner",
     },
+
+    // Top row - left group (3 recliners)
     {
       id: "13",
-      src: domeCamIcon,
-      position: { top: "8%", left: "88%" },
-      type: "360 Camera",
+      src: reclinerIcon,
+      position: { top: "56%", left: "15%" },
+      type: "Recliner",
     },
     {
       id: "14",
-      src: domeCamIcon,
-      position: { top: "87%", left: "8%" },
-      type: "360 Camera",
+      src: reclinerIcon,
+      position: { top: "56%", left: "18%" },
+      type: "Recliner",
     },
     {
       id: "15",
-      src: domeCamIcon,
-      position: { top: "87%", left: "88%" },
-      type: "360 Camera",
+      src: reclinerIcon,
+      position: { top: "56%", left: "21%" },
+      type: "Recliner",
     },
 
+    // Top row - center-left group (3 recliners)
+    {
+      id: "16",
+      src: reclinerIcon,
+      position: { top: "56%", left: "30%" },
+      type: "Recliner",
+    },
     {
       id: "17",
-      src: ExitIcon,
-      position: { top: "45%", left: "0%" },
-      type: "Exit",
+      src: reclinerIcon,
+      position: { top: "56%", left: "33%" },
+      type: "Recliner",
     },
-
     {
       id: "18",
-      src: Extinguisher,
-      position: { top: "67%", left: "51%" },
-      type: "Extinguisher",
+      src: reclinerIcon,
+      position: { top: "56%", left: "36%" },
+      type: "Recliner",
     },
 
+    // Top row - center-right group (3 recliners)
     {
       id: "19",
-      src: doorStatusIcon2,
-      position: { top: "52%", left: "0%" },
-      type: "Door Status",
+      src: reclinerIcon,
+      position: { top: "56%", left: "45%" },
+      type: "Recliner",
+    },
+    {
+      id: "20",
+      src: reclinerIcon,
+      position: { top: "56%", left: "48%" },
+      type: "Recliner",
+    },
+    {
+      id: "21",
+      src: reclinerIcon,
+      position: { top: "56%", left: "51%" },
+      type: "Recliner",
+    },
+
+    // Top row - far right group (3 recliners)
+    {
+      id: "22",
+      src: reclinerIcon,
+      position: { top: "56%", left: "60%" },
+      type: "Recliner",
+    },
+    {
+      id: "23",
+      src: reclinerIcon,
+      position: { top: "56%", left: "63%" },
+      type: "Recliner",
+    },
+    {
+      id: "24",
+      src: reclinerIcon,
+      position: { top: "56%", left: "66%" },
+      type: "Recliner",
+    },
+
+    // Projectors - positioned above the recliners
+    {
+      id: "25",
+      src: projIcon,
+      position: { top: "49%", left: "31%" },
+      type: "Projector",
+    },
+    {
+      id: "26",
+      src: projIcon,
+      position: { top: "49%", left: "41%" },
+      type: "Projector",
+    },
+    {
+      id: "27",
+      src: projIcon,
+      position: { top: "49%", left: "51%" },
+      type: "Projector",
+    },
+    {
+      id: "28",
+      src: projIcon,
+      position: { top: "49%", left: "54.5%" },
+      type: "Projector",
+    },
+    {
+      id: "29",
+      src: projIcon,
+      position: { top: "56%", left: "26%" },
+      type: "Projector",
+      rotation: 90,
+    },
+    {
+      id: "30",
+      src: projIcon,
+      position: { top: "56%", left: "55%" },
+      type: "Projector",
+    },
+    {
+      id: "31",
+      src: projIcon,
+      position: { top: "49%", left: "27.5%" },
+      type: "Projector",
+    },
+    {
+      id: "32",
+      src: ExitIcon,
+      position: { top: "96%", left: "10%" },
+      type: "Exit",
+    },
+    {
+      id: "33",
+      src: ServiceDoor,
+      position: { top: "96%", left: "41%" },
+      type: "Service Door",
+    },
+    {
+      id: "34",
+      src: EntryIcon,
+      position: { top: "96%", left: "72%" },
+      type: "Entry",
     },
   ]);
 
-  // Corrected Circle Positions for Expanded Canvas
   const [circles, setCircles] = useState<CircleData[]>([
-    {
-      id: "circle-1",
-      src: Circle,
-      position: { top: "8%", left: "26%" },
-      type: "Circle",
-      name: "Lord Rama's Hand-made Engraved Composite Bow",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image1,
-    },
-    {
-      id: "circle-2",
-      src: Circle,
-      position: { top: "19%", left: "8%" },
-      type: "Circle",
-      name: "Bronze Statue of Lord Rama aiming at Vaali",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image2,
-    },
-    {
-      id: "circle-3",
-      src: Circle,
-      position: { top: "38%", left: "8%" },
-      type: "Circle",
-      name: "Lord Rama' & Laskhmana meet Lord Hanuman",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image3,
-    },
     {
       id: "circle-4",
       src: Circle,
-      position: { top: "19%", left: "44%" },
+      position: { top: "19%", left: "40%" },
       type: "Circle",
       name: "An alliance is formed between the new friends",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
+      description: "Kom Kafiro Sangranatay\n\nScreen Visibility",
       displayImage: Image4,
-    },
-    {
-      id: "circle-5",
-      src: Circle,
-      position: { top: "19%", left: "52%" },
-      type: "Circle",
-      name: "Sugriva's Coronation, All hail King Sugriva! ",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image5,
-    },
-    {
-      id: "circle-6",
-      src: Circle,
-      position: { top: "87%", left: "26%" },
-      type: "Circle",
-      name: "The battle between Vaali and Sugriva, Lord Rama",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image6,
-    },
-    {
-      id: "circle-7",
-      src: Circle,
-      position: { top: "22%", left: "88%" },
-      type: "Circle",
-      name: "Royal Scepter and Ceremonial Armor",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image7,
-    },
-    {
-      id: "circle-8",
-      src: Circle,
-      position: { top: "42%", left: "77%" },
-      type: "Circle",
-      name: "The Valmiki Ramayana reading by Mr. Bharathan",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image8,
-    },
-    {
-      id: "circle-9",
-      src: Circle,
-      position: { top: "51%", left: "77%" },
-      type: "Circle",
-      name: "Panchaloga Statue of Lord Hanuman",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image9,
-    },
-    {
-      id: "circle-10",
-      src: Circle,
-      position: { top: "64%", left: "8%" },
-      type: "Circle",
-      name: "Jambhavaan makes Hanuman realise his strength",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image10,
-    },
-    {
-      id: "circle-11",
-      src: Circle,
-      position: { top: "68%", left: "88%" },
-      type: "Circle",
-      name: "Audio Journey: Lord Hanuman vs Surasa",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image11,
-    },
-    {
-      id: "circle-12",
-      src: Circle,
-      position: { top: "87%", left: "77%" },
-      type: "Circle",
-      name: "Lord Hanuman reaches Raavana's Lanka",
-      description:
-        "A two to three line explanation or description about the item that has been put on display.",
-      displayImage: Image12,
     },
   ]);
 
@@ -407,11 +351,7 @@ const Canvas: React.FC<CanvasProps> = ({
       ? circles
       : [];
 
-  const handleMouseDown = (
-    e: React.MouseEvent,
-    iconId: string,
-    _isCircle = false
-  ) => {
+  const handleMouseDown = (e: React.MouseEvent, iconId: string) => {
     if (!isEditMode) return;
 
     e.preventDefault();
@@ -498,15 +438,29 @@ const Canvas: React.FC<CanvasProps> = ({
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        onClick={closePopup} // Close popup when clicking on canvas
+        onClick={closePopup}
       >
         <img
           src={FloorPlanImage}
           alt="Floor Plan"
-          className="w-[586px] h-[540px] rounded-lg block"
+          className="w-[886px] h-[740px] rounded-lg block"
           draggable={false}
         />
-
+        <img
+          src={ScreenImage}
+          alt="Screen Visibility"
+          style={{
+            position: "absolute",
+            top: "28%",
+            left: "36%",
+            width: "auto",
+            height: "auto",
+            opacity: 0.7,
+            pointerEvents: "none",
+            userSelect: "none",
+          }}
+          draggable={false}
+        />
         {/* Regular device icons */}
         {iconsVisible &&
           filteredIcons.map((icon) => (
@@ -556,7 +510,7 @@ const Canvas: React.FC<CanvasProps> = ({
                 width: "22px",
                 height: "22px",
               }}
-              onMouseDown={(e) => handleMouseDown(e, circle.id, true)}
+              onMouseDown={(e) => handleMouseDown(e, circle.id)}
               onClick={(e) =>
                 isEditMode
                   ? handleIconClick(e)
