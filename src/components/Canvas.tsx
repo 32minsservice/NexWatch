@@ -278,25 +278,28 @@ const Canvas: React.FC<CanvasProps> = ({
       src: projIcon,
       position: { top: "49%", left: "54.5%" },
       type: "Projector",
+      rotation: 45,
     },
     {
       id: "29",
       src: projIcon,
       position: { top: "56%", left: "26%" },
       type: "Projector",
-      rotation: 90,
+      rotation: 270,
     },
     {
       id: "30",
       src: projIcon,
       position: { top: "56%", left: "55%" },
       type: "Projector",
+      rotation: 90,
     },
     {
       id: "31",
       src: projIcon,
       position: { top: "49%", left: "27.5%" },
       type: "Projector",
+      rotation: 315,
     },
     {
       id: "32",
@@ -481,6 +484,9 @@ const Canvas: React.FC<CanvasProps> = ({
                 userSelect: "none",
                 width: "22px",
                 height: "22px",
+                transform: icon.rotation
+                  ? `rotate(${icon.rotation}deg)`
+                  : undefined,
               }}
               onMouseDown={(e) => handleMouseDown(e, icon.id)}
               onClick={handleIconClick}

@@ -87,10 +87,10 @@ const Main: React.FC<MainProps> = ({ toggleSidebar }) => {
               </div>
               <div>
                 <div className="text-lg font-semibold text-gray-800 mb-0.5">
-                  Kishkindha Kanda
+                  7DX Theatre
                 </div>
                 <div className="text-sm text-gray-500">
-                  1st Floor, Ramayana Experience Center
+                  Ram Katha Sangrahalay
                 </div>
               </div>
             </div>
