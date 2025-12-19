@@ -446,7 +446,7 @@ const Canvas: React.FC<CanvasProps> = ({
         <img
           src={FloorPlanImage}
           alt="Floor Plan"
-          className="w-[886px] h-[740px] rounded-lg block"
+          className="w-[886px] h-[740px] block"
           draggable={false}
         />
         <img
